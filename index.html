@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>form</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        .container {
+            height: 350px;
+            width: 300px;
+            background-color: wheat;
+            margin-top: 30px;
+            border: 2px solid black;
+            margin: 30px auto; /* Centering the container */
+        }
+
+        .submit {
+            cursor: pointer;
+            background-color: palevioletred;
+            color: white;
+            height: 30px;
+            width: 170px;
+        }
+
+        .title {
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14.5px;
+            margin-top: 5px;
+        }
+
+        .success {
+            color: green;
+            font-size: 14.5px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="title">Get Started</div>
+        <form action="get.php" id="myForm">
+            <div>
+                <label>User Name</label><br>
+                <input type="text" placeholder="Name here" id="userName">
+                <div class="error" id="userNameError"></div>
+            </div>
+            <div>
+                <label>Email</label><br>
+                <input type="email" placeholder="abc@gmail.com" id="email">
+                <div class="error" id="emailError"></div>
+            </div>
+            <div>
+                <label>Password</label><br>
+                <input type="password" placeholder="Password here" id="password">
+                <div class="error" id="passwordError"></div>
+            </div>
+            <div class="success" id="successMessage"></div>
+            <br>
+            <input type="button" value="Submit" class="submit" onclick="validateForm()">
+        </form>
+    </div>
+
+    <script>
+        function engine(id, errorId, message, minLength, pattern) {
+            var errorMsg = document.getElementById(errorId);
+            if (id.value.trim() === "" || (minLength && id.value.length < minLength) || (pattern && !pattern.test(id.value))) {
+                errorMsg.innerHTML = message;
+                id.style.border = "2px solid red";
+                return false;
+            } else {
+                errorMsg.innerHTML = "";
+                id.style.border = "";
+                return true;
+            }
+        }
+
+        function validateForm() {
+            var userName = document.getElementById("userName");
+            var email = document.getElementById("email");
+            var password = document.getElementById("password");
+            var successMessage = document.getElementById("successMessage");
+
+            var emailPattern = /^\S+@\S+\.\S+$/;
+            var passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$/;
+
+            var isValidUserName = engine(userName, "userNameError", "User Name can't be blank");
+            var isValidEmail = engine(email, "emailError", "Enter a valid email address", 0, emailPattern);
+            var isValidPassword = engine(password, "passwordError", "Password must be at least 6 characters and contain at least one lowercase letter, one uppercase letter, and one digit", 6, passwordPattern);
+
+            if (isValidUserName && isValidEmail && isValidPassword) {
+                successMessage.innerHTML = "Form submitted successfully!";
+                successMessage.style.color = "green";
+            } else {
+                successMessage.innerHTML = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
